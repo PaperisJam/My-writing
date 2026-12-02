@@ -1,0 +1,572 @@
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 1. Base Variables & Typography */
+:root {
+  --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Default Fallback Theme (Penguin Mint) */
+  --left-bg: #f8f6f0;
+  --left-text: #212522;
+  --left-title: #141715;
+  --left-accent: #9cd2c3;
+  --left-quote-text: #2c2520;
+
+  --right-bg: #9cd2c3;
+  --right-text: #111313;
+  --right-accent: #ffffff;
+  --right-border: rgba(17, 19, 19, 0.15);
+}
+
+/* Theme : Penguin Mint */
+body.theme-penguin {
+  --left-bg: #f8f6f0;
+  --left-text: #212522;
+  --left-title: #141715;
+  --left-accent: #9cd2c3;
+  --left-quote-text: #2c2520;
+
+  --right-bg: #9cd2c3;
+  --right-text: #111313;
+  --right-accent: #ffffff;
+  --right-border: rgba(17, 19, 19, 0.15);
+}
+
+/* Theme : Vintage Holiday (Christmas) */
+body.theme-christmas {
+  --left-bg: #a14136;         /* Rich Cranberry Red */
+  --left-text: #f7f3ed;       
+  --left-title: #f7f3ed;      
+  --left-accent: #a14136;     /* Muted cranberry red accent */
+  --left-quote-text: #f7f3ed; 
+
+  --right-bg: #1b3b2b;        /* Forest pine green */
+  --right-text: #f7f3ed;      
+  --right-accent: #ff8b82;    
+  --right-border: rgba(247, 243, 237, 0.15);
+}
+
+/* Theme : Dusky Plum & Powder Blue */
+body.theme-plum {
+  --left-bg: #dce7eb;
+  --left-text: #0f1722;
+  --left-title: #0a0f18;
+  --left-accent: #3d2836;
+  --left-quote-text: #1e2c38;
+
+  --right-bg: #3d2836;
+  --right-text: #e0eaf0;
+  --right-accent: #ffffff;
+  --right-border: rgba(224, 234, 240, 0.15);
+}
+
+/* Theme : Ivory Press & Midnight Ink */
+body.theme-midnight {
+  --left-bg: #282119; 
+  --left-text: #f4efe6;
+  --left-title: #f4efe6;
+  --left-accent: #b8860b;
+  --left-quote-text: #3d3226;
+
+  --right-bg: #121826;
+  --right-text: #ebd3a2;
+  --right-accent: #f2ce8d;
+  --right-border: rgba(235, 211, 162, 0.15);
+}
+
+/* Theme: Sage Green & Warm Parchment */
+body.theme-sage-green {
+  --left-bg: #6b7b6e;          /* Your exact muted sage green tone */
+  --left-text: #f4f1ea;        /* Soft warm parchment text */
+  --left-title: #ffffff;       /* Clean white for main titles */
+  --left-accent: #d3cebe;      /* Soft warm muted accent */
+  --left-quote-text: #5a665d;  /* Muted olive-gray quote text */
+
+  --right-bg: #f4f1ea;         /* Light warm ivory right panel for crisp reading */
+  --right-text: #2c332d;       /* Deep slate-charcoal text */
+  --right-accent: #6b7b6e;     /* Matching sage green accent */
+  --right-border: rgba(107, 123, 110, 0.2);
+}
+
+/* Typography Weight Overrides */
+.bio-content, 
+.markdown-body {
+  font-weight: 500; /* Medium weight so Garamond renders with substance */
+}
+
+.nav-item, 
+.post-title, 
+.story-title {
+  font-weight: 600;
+}
+
+html {
+  font-size: 112.5%; /* Scales base text to ~18px */
+}
+
+html,
+body,
+.right-panel,
+#right-panel {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge / IE */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.right-panel::-webkit-scrollbar,
+#right-panel::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Vivaldi */
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-family: var(--font-serif);
+  background-color: var(--right-bg);
+  color: var(--right-text);
+  overflow-x: hidden;
+}
+
+/* Split Layout */
+.split-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left Panel (Reader / Bio) */
+.left-panel {
+  width: 50%;
+  background-color: var(--left-bg); /* Must use the variable here! */
+  color: var(--left-text);           /* Must use the variable here! */
+  padding: 4rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  max-height: 100vh;
+
+  /* Hide Scrollbar */
+  -ms-overflow-style: none; /* IE / Edge */
+  scrollbar-width: none;   /* Firefox */
+}
+
+.left-panel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge, Vivaldi */
+}
+
+.top-logo {
+  font-size: 1.5rem;
+  font-family: var(--font-serif);
+}
+
+.bio-content {
+  max-width: 420px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bio-content p {
+  margin-bottom: 1.5rem;
+}
+
+.italic-sub {
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.colophon {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 2rem;
+}
+
+.run-numbers {
+  margin-top: 0.5rem;
+  letter-spacing: 0.2rem;
+}
+
+/* Tactile French Laid Paper Pattern for Light Ground */
+.french-laid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 10 H80 M0 20 H80 M0 30 H80 M0 40 H80' stroke='rgba(0, 0, 0, 0.03)' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 80px 40px;
+}
+
+/* Centered Reading Layout inside Left Panel */
+.reading-header {
+  margin-bottom: 2rem;
+  max-width: 500px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: var(--left-text);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.8;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  transition: opacity 0.2s ease;
+}
+
+.back-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.green-reader-content {
+  max-width: 500px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 3rem;
+}
+
+.story-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  opacity: 0.75;
+  margin-bottom: 0.75rem;
+}
+
+.story-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 1.8rem;
+  color: var(--left-title);
+  font-family: var(--font-serif);
+}
+
+.story-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.markdown-body {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--left-text);
+  font-family: var(--font-serif);
+}
+
+.markdown-body p {
+  margin-bottom: 1.4rem;
+}
+
+.markdown-body blockquote {
+  border-left: 2px solid var(--left-accent);
+  padding-left: 1.2rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--left-quote-text);
+}
+
+/* Right Panel (Index & Navigation) */
+.right-panel {
+  width: 50%;
+  background-color: var(--right-bg);
+  padding: 4rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.right-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--right-text);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.text-btn span {
+  font-style: italic;
+  margin-left: 0.5rem;
+  opacity: 0.6;
+}
+
+.menu-icon {
+  background: none;
+  border: none;
+  color: var(--right-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Show exactly ~6 items, then enable scrolling with a completely hidden scrollbar */
+#posts-list {
+  max-height: 18rem;       /* Adjust this up or down slightly if 6 rows take more/less space */
+  overflow-y: auto;       
+  
+  /* Hide scrollbar for Firefox */
+  scrollbar-width: none;  
+  
+  /* Hide scrollbar for Internet Explorer and Edge */
+  -ms-overflow-style: none; 
+}
+
+/* Hide scrollbar for Chrome, Safari, and Opera */
+#posts-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Right Panel Footer */
+.right-footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Pushes items to opposite sides */
+}
+
+.email-link {
+  color: inherit;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.email-link:hover {
+  opacity: 1;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--right-text);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  opacity: 1;
+  color: var(--right-accent);
+}
+
+/* Section Blocks */
+.block-label {
+  display: block;
+  font-style: italic;
+  opacity: 0.5;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--right-text);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  width: fit-content; /* Keeps hover interaction strictly over the text */
+  opacity: 0.7;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nav-item span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Hover and Active Highlights */
+.nav-item:hover,
+.nav-item.active {
+  opacity: 1;
+  color: var(--right-accent); /* Highlights to crisp white on the mint background */
+}
+
+/* Posts List */
+.posts-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.post-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--right-border);
+  transition: color 0.2s ease;
+}
+
+.post-row:hover, 
+.post-row.active-reading {
+  color: var(--right-accent);
+}
+
+.post-title {
+  font-size: 1.2rem;
+  font-family: var(--font-serif);
+}
+
+.post-number {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* Theme Selector Container */
+.theme-selector-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--right-text);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  opacity: 1;
+  color: var(--right-accent);
+}
+
+/* Horizontal Animated Number Stack */
+.theme-dropdown {
+  position: absolute;
+  top: 100%;             /* Positions directly under the "Theme" button */
+  right: 0;              /* Aligns to the right side */
+  margin-top: 0.5rem;    /* Spacing below the button */
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: row;   /* Forces items to lay out horizontally */
+  gap: 0.75rem;          /* Clean breathing room between numbers */
+  align-items: center;
+  white-space: nowrap;   /* Prevents wrapping */
+  
+  /* Smooth Fade & Slide Down Animation States */
+  opacity: 0;
+  visibility: hidden;    /* Works hand-in-hand with opacity for smooth transitions */
+  transform: translateY(-6px);
+  pointer-events: none; 
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  z-index: 100;
+}
+
+/* Active Open State (Triggers the smooth animation) */
+.theme-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Minimalist Horizontal Number Options */
+.theme-option {
+  background: none;
+  border: none;
+  color: var(--right-text);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  cursor: pointer;
+  opacity: 0.4;
+  padding: 0;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-option:hover,
+.theme-option.active {
+  opacity: 1;
+  color: var(--right-accent);
+  transform: translateY(-1px); /* Subtle lift effect on hover */
+}
+
+/* Minimalist 18+ Badge */
+.age-badge {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.5;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+  display: inline-block;
+  line-height: 1;
+}
+
+.nav-item:hover .age-badge {
+  opacity: 0.85;
+}
+
+/* Responsive Layout */
+@media (max-width: 850px) {
+  .split-container {
+    flex-direction: column-reverse;
+  }
+  .left-panel, .right-panel {
+    width: 100%;
+    max-height: none;
+    padding: 2.5rem 2rem;
+  }
+}

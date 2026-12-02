@@ -1,0 +1,95 @@
+[
+    {
+    "id": "judy",
+    "number": "600",
+    "title": "Judy",
+    "explicit": true,
+    "section": "Erotica",
+    "category": "Erotica",
+    "date": "August 2026",
+    "file": "posts/Judy (Escapades).md"
+    },
+    
+    {"id": "Le Chat",
+    "number": "27",
+    "title": "Le Chat",
+    "section": "Children's Poems",
+    "category": "Children's Poems",
+    "date": "June 2026",
+    "file": "posts/Le Chat.md"
+    },
+    {
+    "id": "The Water We Keep",
+    "number": "62",
+    "title": "The Water We Keep",
+    "section": "Fiction",
+    "category": "Fiction",
+    "date": "August 2026",
+    "file": "posts/The Water We Keep (All the drinkable water on Earth becomes contaminated).md"
+    },
+    {
+    "id": "Local 2359",
+    "number": "2359",
+    "title": "Local 2359",
+    "section": "Fiction",
+    "category": "Fiction",
+    "date": "May 2026",
+    "file": "posts/Local 2359 (We thought that sentient robots would start the apocalypse. Nobody expected that they'd unionize instead).md"
+    },
+    {"id": "Summertime",
+    "number": "55",
+    "title": "Summertime",
+    "section": "Children's Poems",
+    "category": "Children's Poems",
+    "date": "June 2026",
+    "file": "posts/Summertime.md"
+    },
+    {"id": "A King's Throne",
+    "number": "136",
+    "title": "A King's Throne",
+    "section": "Children's Poems",
+    "category": "Children's Poems",
+    "date": "July 2026",
+    "file": "posts/A King's Throne.md"
+    },
+    {"id": "What's a poem",
+    "number": "77",
+    "title": "What's a poem",
+    "section": "Poetry",
+    "category": "Poetry",
+    "date": "August 2026",
+    "file": "posts/What's a poem.md"
+    },
+    {"id": "Lost",
+    "number": "45",
+    "title": "Lost",
+    "section": "Poetry",
+    "category": "Poetry",
+    "date": "July 2026",
+    "file": "posts/Lost.md"
+    },
+    {"id": "Cookware",
+    "number": "5",
+    "title": "Cookware",
+    "section": "Poetry",
+    "category": "Poetry",
+    "date": "July 2026",
+    "file": "posts/Cookware.md"
+    },
+    {"id": "An Ode to You, Sycamore",
+    "number": "301",
+    "title": "An Ode to You, Sycamore",
+    "section": "Poetry",
+    "category": "Poetry",
+    "date": "May 2026",
+    "file": "posts/An Ode to You, Sycamore.md"
+    },
+    {"id": "A Kingly Muffin",
+    "number": "97",
+    "title": "A Kingly Muffin",
+    "section": "Children's Poems",
+    "category": "Children's Poems",
+    "date": "June 2026",
+    "file": "posts/A Kingly Muffin.md"
+    }
+]

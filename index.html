@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio & Writing</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- External Parsers -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml/dist/js-yaml.min.js"></script>
+  
+  <link rel="stylesheet" href="styles.css" />
+  <script src="scripts/script.js" defer></script>
+  <script src="scripts/themescript.js" defer></script>
+</head>
+<body class="theme-penguin">
+
+  <div class="split-container">
+    <!-- Left Panel (Bio & Active Reading Area) -->
+    <aside class="left-panel french-laid" id="left-panel">
+      <div class="top-logo">J</div>
+      
+      <div class="bio-content">
+        <p>A storycrafter exploring the world of my mind, easily intrigued, and slightly concerned at the same time.</p>
+        <p class="italic-sub">Set in Cormorant Garamond & Inter.
+          <br>
+          <br>Published: Whenever I'm not crying in a corner (periodically).</p>
+      </div>
+
+      <div class="colophon">
+        <p>Copyright &copy; 2026</p>
+        <div class="run-numbers">03 12 1989</div>
+      </div>
+    </aside>
+
+    <!-- Right Panel (Navigation & Index) -->
+    <main class="right-panel">
+      <header class="right-header">
+        <div class="header-links"></div>
+      </header>
+
+      <!-- Sections Navigation -->
+      <section class="sections-block">
+        <span class="block-label">Sections</span>
+        <nav class="section-nav">
+          <button class="nav-item active" data-section="All">All</button>
+          <button class="nav-item" data-section="Fiction">Fiction</button>
+          <button class="nav-item" data-section="Poetry">Poetry</button>
+          <button class="nav-item" data-section="Children's Poems">Children's Poems</button>
+          <button class="nav-item" data-section="Erotica">Erotica <span class="age-badge">18+</span></button>
+        </nav>
+      </section>
+
+      <!-- Recent Writings List -->
+      <section class="recent-block">
+        <span class="block-label">Recent</span>
+        <ul class="posts-list" id="posts-list">
+          <li class="loading-state">Loading writing archive...</li>
+        </ul>
+      </section>
+
+      <!-- Email Footer -->
+      <footer class="right-footer">
+        <a href="mailto:your.email@example.com" class="email-link" aria-label="Email Me">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </a>
+        <!-- Theme Selector Wrapper -->
+        <div class="theme-selector-wrapper">
+          <button class="theme-toggle-btn" id="themeToggleBtn">Theme</button>
+          <div class="theme-dropdown" id="themeDropdown">
+            <button class="theme-option active" data-theme="theme-penguin" data-num="01">01</button>
+            <button class="theme-option" data-theme="theme-midnight" data-num="02">02</button>
+            <button class="theme-option" data-theme="theme-christmas" data-num="03">03</button>
+            <button class="theme-option" data-theme="theme-plum" data-num="04">04</button>
+            <button class="theme-option" data-theme="theme-sage-green" data-num="05">05</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+
+</body>
+</html>
