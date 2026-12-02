@@ -6,24 +6,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const options = dropdown.querySelectorAll('.theme-option');
 
-  // 1. Check if a theme was previously saved in the browser
-  const savedTheme = localStorage.getItem('portfolioTheme');
-  
-  if (savedTheme) {
-    // Remove the default HTML body class
-    document.body.classList.remove('theme-penguin', 'theme-midnight', 'theme-christmas', 'theme-plum');
-    // Apply the saved theme
-    document.body.classList.add(savedTheme);
+// 1. Apply the saved theme, or default to theme-christmas for new visitors
+  const defaultTheme = 'theme-christmas';
+  const activeTheme = localStorage.getItem('portfolioTheme') || defaultTheme;
 
-    // Update the active state highlight in the dropdown list
-    options.forEach(opt => {
-      if (opt.getAttribute('data-theme') === savedTheme) {
-        opt.classList.add('active');
-      } else {
-        opt.classList.remove('active');
-      }
-    });
-  }
+  // Clear all possible theme classes from body
+  document.body.classList.remove(
+    'theme-penguin',
+    'theme-midnight',
+    'theme-christmas',
+    'theme-plum',
+    'theme-sage-green'
+  );
+
+  // Apply the active theme
+  document.body.classList.add(activeTheme);
+
+  // Update the active state highlight in the dropdown list
+  options.forEach(opt => {
+    if (opt.getAttribute('data-theme') === activeTheme) {
+      opt.classList.add('active');
+    } else {
+      opt.classList.remove('active');
+    }
+  });
 
   // 2. Toggle dropdown visibility on click
   toggleBtn.addEventListener('click', (e) => {
