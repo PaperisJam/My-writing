@@ -162,6 +162,9 @@ async function renderPostOnLeft(post, updateHistory = true) {
 
     document.getElementById('reset-bio-btn').addEventListener('click', () => restoreBio(true));
     document.getElementById('scroll-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.scrollTo({ top: 0, behavior: 'smooth' });
       leftPanel.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
